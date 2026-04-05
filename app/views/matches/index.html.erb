@@ -1,0 +1,34 @@
+<h1>All Matches</h1>
+
+<% if @matches.present? %>
+  <% player_ids = @matches.flat_map { |m| [m.winner_id, m.loser_id] } %>
+  <% players_hash = Player.where(id: player_ids).index_by(&:id) %>
+
+  <% if flash[:notice] %>
+    <div style="color: green; margin-bottom: 10px;">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+
+  <table>
+    <tr>
+      <th>Match ID</th>
+      <th>Winner</th>
+      <th>Loser</th>
+    </tr>
+
+    <% @matches.each do |match| %>
+      <tr>
+        <td><%= match.id %></td>
+        <td><%= players_hash[match.winner_id]&.name %></td>
+        <td><%= players_hash[match.loser_id]&.name %></td>
+      </tr>
+    <% end %>
+  </table>
+<% else %>
+  <p>No matches have been played yet.</p>
+<% end %>
+
+<%= link_to "New Match", new_match_path %>
+<br>
+<%= link_to "Back to Home Page", root_path %>

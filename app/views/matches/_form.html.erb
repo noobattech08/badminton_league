@@ -1,0 +1,21 @@
+<% if @players&.size.to_i >= 2 %>
+  <%= form_with(model: @match, local: true) do |form| %>
+    <div>
+      <%= form.label :winner_id, "Winner" %>
+      <%= form.select :winner_id,
+                      options_from_collection_for_select(@players, :id, :name) %>
+    </div>
+
+    <div>
+      <%= form.label :loser_id, "Loser" %>
+      <%= form.select :loser_id,
+                      options_from_collection_for_select(@players, :id, :name) %>
+    </div>
+
+    <div>
+      <%= form.submit "Create Match" %>
+    </div>
+  <% end %>
+<% else %>
+  <p>You need at least 2 players to create a match.</p>
+<% end %>

@@ -1,0 +1,25 @@
+<h1>Leaderboard</h1>
+
+<table>
+  <tr>
+    <th>Rank</th>
+    <th>Player</th>
+    <th>Wins</th>
+    <th>Losses</th>
+    <th>Total_Matches</th>
+  </tr>
+
+  <% @players.each do |entry| %>
+    <tr>
+      <td><%= entry[:rank] %></td>
+      <td><%= entry[:player].name %></td>
+      <td><%= entry[:wins] %></td>
+      <td><%= entry[:losses] %></td>
+      <td><%= entry[:total] %></td>
+    </tr>
+  <% end %>
+</table>
+
+<div>
+  <%= link_to "Back to Home Page", root_path %>
+</div>

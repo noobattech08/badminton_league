@@ -1,0 +1,15 @@
+<% content_for :title, "New Match" %>
+
+<h1>New Match</h1>
+
+<% if flash[:alert] %>
+  <div style="color: red; margin-bottom: 10px;">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<%= render "form", match: @match %>
+
+<div>
+  <%= link_to "Back to Matches", matches_path %>
+</div>

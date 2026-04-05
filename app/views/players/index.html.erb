@@ -1,0 +1,24 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Players" %>
+
+<h1>Players</h1>
+
+<% if flash[:alert] %>
+  <div style="color: red; margin-bottom: 10px;">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<div id="players">
+  <% @players.each do |player| %>
+    <%= render player %>
+    <p>
+      <%= link_to "Show this player", player %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New player", new_player_path %>
+<br>
+<%= link_to "Back to Home Page", root_path %>
